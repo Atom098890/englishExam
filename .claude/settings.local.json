@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(npx shadcn@latest init:*)",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(ls:*)",
+      "Bash(npm ls:*)",
+      "Bash(npx tailwindcss:*)",
+      "Read(//tmp/**)",
+      "Bash(npx @tailwindcss/cli:*)"
+    ]
+  }
+}
