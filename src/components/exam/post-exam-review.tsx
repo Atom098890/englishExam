@@ -20,6 +20,7 @@ export function PostExamReview({
   timeSpent,
 }: PostExamReviewProps) {
   const targetBand = useUserStore((s) => s.targetBand);
+  const setStreakDays = useUserStore((s) => s.setStreakDays);
   const review = useReviewStore((s) => s.review);
   const isLoading = useReviewStore((s) => s.isLoading);
   const setReview = useReviewStore((s) => s.setReview);
@@ -53,6 +54,9 @@ export function PostExamReview({
       if (data.remainingReviews) {
         setRemainingReviews(data.remainingReviews);
       }
+      if (data.streakDays !== undefined) {
+        setStreakDays(data.streakDays);
+      }
     } catch {
       setError("Failed to connect to review service");
     }
@@ -65,11 +69,11 @@ export function PostExamReview({
           <CardTitle>Exam Complete</CardTitle>
         </CardHeader>
         <CardContent className="flex gap-6">
-          <div className="flex flex-col items-center rounded-xl bg-muted/50 px-6 py-3">
+          <div className="flex flex-col items-center rounded-xl bg-accent border border-border/40 px-6 py-3">
             <span className="text-2xl font-bold">{minutes}m {seconds}s</span>
             <span className="text-xs text-muted-foreground">Time</span>
           </div>
-          <div className="flex flex-col items-center rounded-xl bg-muted/50 px-6 py-3">
+          <div className="flex flex-col items-center rounded-xl bg-accent border border-border/40 px-6 py-3">
             <span className="text-2xl font-bold">{wordCount}</span>
             <span className="text-xs text-muted-foreground">Words</span>
           </div>

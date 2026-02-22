@@ -33,7 +33,7 @@ export function SectionReview({ review }: SectionReviewProps) {
           <CardTitle className="text-sm">Improved Version</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="rounded-xl bg-muted/50 p-4">
+          <div className="rounded-xl bg-accent border border-border/50 p-4">
             <p className="text-sm italic text-muted-foreground whitespace-pre-wrap">
               {review.improved_version}
             </p>

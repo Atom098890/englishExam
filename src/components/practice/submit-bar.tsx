@@ -11,6 +11,7 @@ export function SubmitBar() {
   const wordCount = useEditorStore((s) => s.wordCount);
   const promptId = useEditorStore((s) => s.selectedPrompt?.id);
   const targetBand = useUserStore((s) => s.targetBand);
+  const setStreakDays = useUserStore((s) => s.setStreakDays);
   const isLoading = useReviewStore((s) => s.isLoading);
   const setReview = useReviewStore((s) => s.setReview);
   const setLocalMetrics = useReviewStore((s) => s.setLocalMetrics);
@@ -51,6 +52,9 @@ export function SubmitBar() {
       }
       if (data.remainingReviews) {
         setRemainingReviews(data.remainingReviews);
+      }
+      if (data.streakDays !== undefined) {
+        setStreakDays(data.streakDays);
       }
     } catch {
       setError("Failed to connect to review service");

@@ -5,6 +5,7 @@ import { analyzeEssay } from "@/lib/analysis";
 import { callDeepSeek } from "@/lib/ai/deepseek-client";
 import { generateCacheKey, RUBRIC_VERSION } from "@/lib/ai/cache";
 import { checkAndIncrementLimit, getRemainingLimits } from "@/lib/ai/rate-limit";
+import { updateStreak } from "@/lib/streak";
 import {
   buildEconomicalPrompt,
   buildDeepPrompt,
@@ -131,13 +132,17 @@ export async function POST(request: Request) {
       });
     }
 
-    const allRemaining = await getRemainingLimits(user.id, supabase);
+    const [allRemaining, streakDays] = await Promise.all([
+      getRemainingLimits(user.id, supabase),
+      updateStreak(user.id, supabase),
+    ]);
 
     return NextResponse.json({
       review: validatedReview,
       localMetrics: analysis,
       cached: false,
       remainingReviews: allRemaining,
+      streakDays,
     });
   } catch (error) {
     console.error("Review API error:", error);

@@ -1,12 +1,14 @@
 "use client";
 
 import { useReviewStore } from "@/stores/review-store";
+import { useEditorStore } from "@/stores/editor-store";
 import type {
   EconomicalReviewJson,
   DeepReviewJson,
 } from "@/lib/supabase/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { AnnotatedText } from "./annotated-text";
 
 const CRITERIA_LABELS = {
@@ -33,6 +35,13 @@ export function ReviewDisplay() {
   const review = useReviewStore((s) => s.review);
   const reviewMode = useReviewStore((s) => s.reviewMode);
   const error = useReviewStore((s) => s.error);
+  const clearReview = useReviewStore((s) => s.clear);
+  const resetEditor = useEditorStore((s) => s.reset);
+
+  function handleNewEssay() {
+    clearReview();
+    resetEditor();
+  }
 
   if (error) {
     return (
@@ -113,7 +122,7 @@ export function ReviewDisplay() {
           </CardHeader>
           <CardContent className="space-y-3">
             {review.top_fixes.map((fix, i) => (
-              <div key={i} className="rounded-xl bg-muted/50 p-3 space-y-1">
+              <div key={i} className="rounded-xl bg-accent border border-border/50 p-3 space-y-1">
                 <p className="text-sm font-medium">{fix.issue}</p>
                 <p className="text-sm text-muted-foreground">{fix.fix}</p>
               </div>
@@ -136,6 +145,14 @@ export function ReviewDisplay() {
           <p className="text-sm">{review.summary}</p>
         </CardContent>
       </Card>
+
+      {/* Start new session */}
+      <Button
+        onClick={handleNewEssay}
+        className="w-full rounded-xl bg-gold hover:bg-gold-dark text-foreground"
+      >
+        Write New Essay
+      </Button>
     </div>
   );
 }

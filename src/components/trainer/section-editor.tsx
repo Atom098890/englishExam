@@ -30,6 +30,7 @@ interface SectionEditorProps {
 
 export function SectionEditor({ sectionType, prompts }: SectionEditorProps) {
   const targetBand = useUserStore((s) => s.targetBand);
+  const setStreakDays = useUserStore((s) => s.setStreakDays);
   const [text, setText] = useState("");
   const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(null);
   const [loading, setLoading] = useState(false);
@@ -56,6 +57,9 @@ export function SectionEditor({ sectionType, prompts }: SectionEditorProps) {
   function handlePromptSelect(value: string) {
     const prompt = prompts.find((p) => p.id === value);
     setSelectedPrompt(prompt ?? null);
+    setText("");
+    setReview(null);
+    setError(null);
   }
 
   function handleTemplateSelect(value: string) {
@@ -89,6 +93,9 @@ export function SectionEditor({ sectionType, prompts }: SectionEditorProps) {
         setError(data.error ?? "Review failed");
       } else {
         setReview(data.review);
+        if (data.streakDays !== undefined) {
+          setStreakDays(data.streakDays);
+        }
       }
     } catch {
       setError("Failed to connect to review service");
@@ -127,7 +134,7 @@ export function SectionEditor({ sectionType, prompts }: SectionEditorProps) {
       )}
 
       {/* Guidance */}
-      <div className="rounded-xl bg-muted/50 p-4">
+      <div className="rounded-xl bg-accent border border-gold/20 p-4">
         <p className="text-sm font-medium mb-1">
           Target: {guidance.wordRange[0]}-{guidance.wordRange[1]} words
         </p>
@@ -184,7 +191,21 @@ export function SectionEditor({ sectionType, prompts }: SectionEditorProps) {
         <p className="text-sm text-red-500">{error}</p>
       )}
 
-      {review && <SectionReview review={review} />}
+      {review && (
+        <>
+          <SectionReview review={review} />
+          <Button
+            onClick={() => {
+              setText("");
+              setReview(null);
+              setError(null);
+            }}
+            className="w-full rounded-xl bg-gold hover:bg-gold-dark text-foreground"
+          >
+            Try Again
+          </Button>
+        </>
+      )}
     </div>
   );
 }

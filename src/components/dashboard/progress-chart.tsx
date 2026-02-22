@@ -52,7 +52,7 @@ export function ProgressChart({ scores }: ProgressChartProps) {
               <span>{c.label}</span>
               <span className="font-semibold">{latest[c.key]}</span>
             </div>
-            <div className="h-3 rounded-full bg-muted">
+            <div className="h-3 rounded-full bg-secondary border border-border/30">
               <div
                 className={`h-3 rounded-full ${c.color} transition-all`}
                 style={{ width: `${(latest[c.key] / 9) * 100}%` }}

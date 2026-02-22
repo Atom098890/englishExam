@@ -5,6 +5,7 @@ import { callDeepSeek } from "@/lib/ai/deepseek-client";
 import { generateCacheKey } from "@/lib/ai/cache";
 import { checkAndIncrementLimit, getRemainingLimits } from "@/lib/ai/rate-limit";
 import { buildSectionPrompt, SectionReviewSchema } from "@/lib/ai/prompts";
+import { updateStreak } from "@/lib/streak";
 
 const RequestSchema = z.object({
   sectionText: z.string().min(1).max(2000),
@@ -119,12 +120,16 @@ export async function POST(request: Request) {
       });
     }
 
-    const remaining = await getRemainingLimits(user.id, supabase);
+    const [remaining, streakDays] = await Promise.all([
+      getRemainingLimits(user.id, supabase),
+      updateStreak(user.id, supabase),
+    ]);
 
     return NextResponse.json({
       review: validatedReview,
       cached: false,
       remainingReviews: remaining,
+      streakDays,
     });
   } catch (error) {
     console.error("Section review API error:", error);

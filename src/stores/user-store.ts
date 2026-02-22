@@ -12,6 +12,7 @@ interface UserState {
     streakDays: number;
   }) => void;
   setTargetBand: (band: 5 | 6 | 7 | 8) => void;
+  setStreakDays: (days: number) => void;
   clear: () => void;
 }
 
@@ -22,5 +23,6 @@ export const useUserStore = create<UserState>((set) => ({
   streakDays: 0,
   setUser: (user) => set(user),
   setTargetBand: (band) => set({ targetBand: band }),
+  setStreakDays: (days) => set({ streakDays: days }),
   clear: () => set({ userId: null, email: null, targetBand: 6, streakDays: 0 }),
 }));
