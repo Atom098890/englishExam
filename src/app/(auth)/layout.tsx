@@ -1,3 +1,5 @@
+import { LogoMark } from "@/components/ui/logo";
+
 export default function AuthLayout({
   children,
 }: {
@@ -5,12 +7,17 @@ export default function AuthLayout({
 }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div className="w-full max-w-md space-y-6">
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-xl font-bold text-gold-dark">
-            W
+      <div className="w-full max-w-md space-y-8">
+        <div className="flex flex-col items-center gap-3">
+          <LogoMark size={52} />
+          <div className="text-center">
+            <h1 className="text-xl font-semibold tracking-tight">
+              IELTS<span className="text-muted-foreground font-normal"> Trainer</span>
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              AI-powered writing practice
+            </p>
           </div>
-          <h1 className="text-xl font-bold">IELTS Trainer</h1>
         </div>
         {children}
       </div>

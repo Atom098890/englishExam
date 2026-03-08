@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useUserStore } from "@/stores/user-store";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { LogoMark, LogoWordmark } from "@/components/ui/logo";
 import {
   Sheet,
   SheetContent,
@@ -23,8 +24,10 @@ import {
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/practice", label: "Practice" },
+  { href: "/task1", label: "Task 1" },
+  { href: "/practice", label: "Task 2" },
   { href: "/trainer", label: "Trainer" },
+  { href: "/grammar", label: "Grammar" },
   { href: "/phrases", label: "Phrases" },
   { href: "/exam", label: "Exam" },
 ];
@@ -44,18 +47,18 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gold text-sm font-bold text-gold-dark">
-            W
-          </div>
-          <span className="text-lg font-bold hidden sm:inline">IELTS Trainer</span>
+        <Link href="/dashboard" className="flex items-center gap-2.5">
+          <LogoMark size={30} />
+          <span className="hidden sm:block">
+            <LogoWordmark size="sm" />
+          </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1 rounded-full bg-card border p-1 shadow-sm">
+        <nav className="hidden md:flex items-center gap-0.5 rounded-full bg-card border border-border/60 p-1 shadow-sm">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname.startsWith(item.href);
             return (
@@ -76,7 +79,7 @@ export function Navbar() {
         </nav>
 
         {/* Right side */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <span className="hidden lg:inline-flex items-center rounded-full bg-gold-light px-3 py-1 text-xs font-medium text-foreground border border-gold/30">
             Band {targetBand}
           </span>
@@ -84,7 +87,7 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="rounded-full"
+            className="rounded-full h-8 w-8"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
             <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -93,7 +96,7 @@ export function Navbar() {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full">
+              <Button variant="ghost" size="icon" className="rounded-full h-8 w-8">
                 <User className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -113,15 +116,16 @@ export function Navbar() {
           {/* Mobile hamburger */}
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden rounded-full">
+              <Button variant="ghost" size="icon" className="md:hidden rounded-full h-8 w-8">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72 p-0">
-              <SheetTitle className="flex h-16 items-center border-b px-6 text-lg font-bold">
-                IELTS Trainer
+              <SheetTitle className="flex h-14 items-center gap-2.5 border-b px-5">
+                <LogoMark size={28} />
+                <LogoWordmark size="sm" />
               </SheetTitle>
-              <nav className="space-y-1 p-4">
+              <nav className="space-y-0.5 p-3">
                 {NAV_ITEMS.map((item) => {
                   const isActive = pathname.startsWith(item.href);
                   return (
@@ -140,7 +144,7 @@ export function Navbar() {
                   );
                 })}
               </nav>
-              <div className="border-t px-6 py-4">
+              <div className="border-t px-5 py-4">
                 <div className="inline-flex items-center rounded-full bg-gold-light px-3 py-1 text-xs font-medium border border-gold/30">
                   Target: Band {targetBand}
                 </div>

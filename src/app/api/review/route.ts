@@ -9,6 +9,8 @@ import { updateStreak } from "@/lib/streak";
 import {
   buildEconomicalPrompt,
   buildDeepPrompt,
+  buildTask1EconomicalPrompt,
+  buildTask1DeepPrompt,
   EconomicalReviewSchema,
   DeepReviewSchema,
 } from "@/lib/ai/prompts";
@@ -18,6 +20,8 @@ const RequestSchema = z.object({
   targetBand: z.number().int().min(5).max(8),
   reviewMode: z.enum(["economical", "deep"]),
   promptId: z.string().uuid().optional(),
+  taskType: z.number().int().min(1).max(2).optional().default(2),
+  taskData: z.string().optional(),
 });
 
 export async function POST(request: Request) {
@@ -40,7 +44,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { essayText, targetBand, reviewMode, promptId } = parsed.data;
+    const { essayText, targetBand, reviewMode, promptId, taskType, taskData } = parsed.data;
 
     // Check cache
     const cacheKey = generateCacheKey(essayText, targetBand, reviewMode);
@@ -81,9 +85,13 @@ export async function POST(request: Request) {
 
     // Build prompt and call AI
     const prompt =
-      reviewMode === "economical"
-        ? buildEconomicalPrompt(essayText, targetBand, analysis)
-        : buildDeepPrompt(essayText, targetBand, analysis);
+      taskType === 1 && taskData
+        ? reviewMode === "economical"
+          ? buildTask1EconomicalPrompt(essayText, taskData, targetBand, analysis)
+          : buildTask1DeepPrompt(essayText, taskData, targetBand, analysis)
+        : reviewMode === "economical"
+          ? buildEconomicalPrompt(essayText, targetBand, analysis)
+          : buildDeepPrompt(essayText, targetBand, analysis);
 
     const aiResponse = await callDeepSeek({
       messages: prompt.messages,

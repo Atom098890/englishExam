@@ -10,7 +10,9 @@
       "Bash(npm ls:*)",
       "Bash(npx tailwindcss:*)",
       "Read(//tmp/**)",
-      "Bash(npx @tailwindcss/cli:*)"
+      "Bash(npx @tailwindcss/cli:*)",
+      "Bash(ls /Users/atomatom/ielts/src/app/\\\\\\(app\\\\\\)/)",
+      "Bash(git check-ignore .env .env.local .env.example)"
     ]
   }
 }

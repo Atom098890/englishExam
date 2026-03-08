@@ -14,8 +14,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "IELTS Writing Trainer",
-  description: "Practice and improve your IELTS Writing score from Band 5 to Band 8",
+  title: {
+    default: "IELTS Trainer",
+    template: "%s — IELTS Trainer",
+  },
+  description:
+    "AI-powered IELTS Writing practice. Get instant band score feedback on Task 2 essays.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

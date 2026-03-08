@@ -170,6 +170,109 @@ Maximum 15 annotations, 5 top_fixes. Prioritize by impact. Quote exact sentences
   };
 }
 
+export function buildTask1EconomicalPrompt(
+  response: string,
+  taskData: string,
+  targetBand: number,
+  analysis: LocalAnalysis
+) {
+  const descriptors = BAND_DESCRIPTORS[targetBand];
+
+  const system = `You are an expert IELTS Writing examiner. Evaluate this Task 1 Academic response against IELTS Writing Task 1 criteria for Band ${targetBand}.
+
+IMPORTANT: Task 1 assesses "Task Achievement" (NOT Task Response). The candidate must:
+- Cover all key features of the data
+- Make accurate comparisons
+- Write an overview of the main trends
+- NOT give personal opinions
+
+Band ${targetBand} descriptors:
+- Task Achievement: ${descriptors.task_response}
+- Coherence & Cohesion: ${descriptors.coherence}
+- Lexical Resource: ${descriptors.lexical_resource}
+- Grammatical Range & Accuracy: ${descriptors.grammar}
+
+${formatLocalMetrics(analysis)}
+
+The data the candidate was given:
+"""
+${taskData}
+"""
+
+Respond ONLY with valid JSON matching this exact schema:
+{
+  "task_response": { "score": <number 0-9 half bands allowed>, "comment": "<max 150 chars — assess coverage of key features and overview>" },
+  "coherence": { "score": <number>, "comment": "<max 150 chars>" },
+  "lexical_resource": { "score": <number>, "comment": "<max 150 chars>" },
+  "grammar": { "score": <number>, "comment": "<max 150 chars>" },
+  "overall_band": <number>,
+  "top_fixes": [{ "issue": "<what's wrong>", "fix": "<how to fix>" }],
+  "summary": "<max 200 chars overall assessment>"
+}
+
+Maximum 3 top_fixes. Check: Does the response include an overview paragraph? Are key trends accurately described? Are data points compared correctly?`;
+
+  return {
+    messages: [
+      { role: "system" as const, content: system },
+      { role: "user" as const, content: response },
+    ],
+    maxTokens: 1500,
+  };
+}
+
+export function buildTask1DeepPrompt(
+  response: string,
+  taskData: string,
+  targetBand: number,
+  analysis: LocalAnalysis
+) {
+  const descriptors = BAND_DESCRIPTORS[targetBand];
+
+  const system = `You are an expert IELTS Writing examiner doing a detailed Task 1 Academic review. Evaluate against Band ${targetBand} criteria.
+
+IMPORTANT: Task 1 assesses "Task Achievement" (NOT Task Response). Key requirements:
+- Overview paragraph summarising the most significant trends (NOT a conclusion with opinions)
+- All key features selected and accurately described
+- Relevant comparisons made with data referenced
+- No personal opinions or recommendations
+
+Band ${targetBand} descriptors:
+- Task Achievement: ${descriptors.task_response}
+- Coherence & Cohesion: ${descriptors.coherence}
+- Lexical Resource: ${descriptors.lexical_resource}
+- Grammatical Range & Accuracy: ${descriptors.grammar}
+
+${formatLocalMetrics(analysis)}
+
+The data the candidate was given:
+"""
+${taskData}
+"""
+
+Respond ONLY with valid JSON:
+{
+  "task_response": { "score": <number>, "strengths": "<text>", "weaknesses": "<text>", "suggestions": "<text>" },
+  "coherence": { "score": <number>, "strengths": "<text>", "weaknesses": "<text>", "suggestions": "<text>" },
+  "lexical_resource": { "score": <number>, "strengths": "<text>", "weaknesses": "<text>", "suggestions": "<text>" },
+  "grammar": { "score": <number>, "strengths": "<text>", "weaknesses": "<text>", "suggestions": "<text>" },
+  "overall_band": <number>,
+  "annotations": [{ "sentence": "<exact sentence from response>", "issue_type": "grammar|vocabulary|coherence|task", "explanation": "<why it's an issue>", "suggestion": "<improved version>" }],
+  "top_fixes": [{ "issue": "<what's wrong>", "fix": "<how to fix>" }],
+  "summary": "<overall assessment>"
+}
+
+Maximum 15 annotations, 5 top_fixes. Pay special attention to: missing overview, inaccurate data, personal opinions, missing key features.`;
+
+  return {
+    messages: [
+      { role: "system" as const, content: system },
+      { role: "user" as const, content: response },
+    ],
+    maxTokens: 3000,
+  };
+}
+
 export function buildSectionPrompt(
   sectionText: string,
   sectionType: "intro" | "body" | "conclusion",
