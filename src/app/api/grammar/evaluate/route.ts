@@ -64,7 +64,8 @@ Respond ONLY with valid JSON:
       jsonMode: true,
     });
 
-    const data = JSON.parse(aiResponse.content);
+    const raw = aiResponse.content.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+    const data = JSON.parse(raw);
     return NextResponse.json({ results: data.results });
   } catch (error) {
     console.error("Grammar evaluate error:", error);

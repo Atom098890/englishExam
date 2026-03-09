@@ -100,7 +100,8 @@ export async function POST() {
       jsonMode: true,
     });
 
-    const data = JSON.parse(aiResponse.content);
+    const raw = aiResponse.content.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+    const data = JSON.parse(raw);
 
     if (!Array.isArray(data.questions) || data.questions.length === 0) {
       throw new Error("AI returned invalid test structure");

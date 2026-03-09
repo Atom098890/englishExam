@@ -42,14 +42,30 @@ export async function callDeepSeek(
     }),
   });
 
+  const text = await response.text();
+
   if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`DeepSeek API error ${response.status}: ${errorText}`);
+    throw new Error(`DeepSeek API error ${response.status}: ${text.slice(0, 300)}`);
   }
 
-  const data = await response.json();
+  let data: { choices?: { message?: { content?: string } }[]; usage?: { total_tokens?: number }; error?: { message?: string } };
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(`DeepSeek returned non-JSON response: ${text.slice(0, 200)}`);
+  }
+
+  if (data.error?.message) {
+    throw new Error(`DeepSeek error: ${data.error.message}`);
+  }
+
+  const content = data.choices?.[0]?.message?.content;
+  if (!content) {
+    throw new Error(`DeepSeek returned empty content. Response: ${text.slice(0, 200)}`);
+  }
+
   return {
-    content: data.choices[0].message.content,
+    content,
     tokensUsed: data.usage?.total_tokens ?? 0,
   };
 }
